@@ -36,11 +36,10 @@ class MrpBom(models.Model):
 
     # Note: SQL EXCLUDE constraint might not be supported in all PostgreSQL versions
     # Using Python validation instead for better compatibility
-    _sql_constraints = [
-        ('check_not_flexible_and_base', 
-         'CHECK (NOT (is_flexible_bom = true AND is_base_bom = true))',
-         'A BOM cannot be both flexible and base!'),
-    ]
+    _check_not_flexible_and_base = models.Constraint(
+        'CHECK (NOT (is_flexible_bom = true AND is_base_bom = true))',
+        'A BOM cannot be both flexible and base!',
+    )
 
     @api.constrains('is_base_bom', 'product_id', 'product_tmpl_id')
     def _check_unique_base_bom(self):
