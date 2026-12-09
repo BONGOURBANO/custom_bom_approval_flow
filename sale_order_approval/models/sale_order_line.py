@@ -9,9 +9,9 @@ _logger = logging.getLogger(__name__)
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
-    def _prepare_procurement_values(self, group_id=False):
+    def _prepare_procurement_values(self):
         """Override to inject flexible BOM into procurement"""
-        values = super()._prepare_procurement_values(group_id)
+        values = super()._prepare_procurement_values()
         
         # If this line has a flexible BOM, inject it into the procurement context
         if hasattr(self, 'flexible_bom_id') and self.flexible_bom_id:
