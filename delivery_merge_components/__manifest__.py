@@ -1,6 +1,6 @@
 {
     'name': 'Delivery Merge Components',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'summary': '🔄 Merge duplicate components in delivery orders',
     'description': """
 Delivery Merge Components

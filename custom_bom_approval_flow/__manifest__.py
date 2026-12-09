@@ -1,6 +1,6 @@
 {
     'name': 'Custom BOM Approval Flow',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'summary': '🏢 Complete Sale Order Management Solution - Approval Workflow + Flexible BOM Configuration',
     'description': """
 Custom BOM Approval Flow

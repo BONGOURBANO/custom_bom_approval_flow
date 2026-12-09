@@ -1,6 +1,6 @@
 {
     'name': 'Sale Order Approval Workflow',
-    'version': '18.0.1.2.3',
+    'version': '19.0.1.2.3',
     'summary': '✅ Add Approval state to Sale Orders - Required step before confirmation',
     'description': """
 Sale Order Approval Workflow
