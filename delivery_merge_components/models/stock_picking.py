@@ -13,13 +13,13 @@ class StockPicking(models.Model):
         Merge duplicate stock moves in a delivery order.
         Groups moves by product, location, UOM, and sale line, then consolidates quantities.
         """
-        if not self.move_ids_without_package:
+        if not self.move_ids:
             raise UserError(_("No hay movimientos para fusionar."))
 
         # Group moves by key (product, location_src, location_dest, product_uom, sale_line_id)
         move_groups = defaultdict(list)
         
-        for move in self.move_ids_without_package:
+        for move in self.move_ids:
             # Create grouping key
             key = (
                 move.product_id.id,
