@@ -608,10 +608,10 @@ class FlexibleBomWizard(models.TransientModel):
                 # Create picking with proper sale order linkage
                 picking_type = order.warehouse_id.out_type_id
                 
-                # Ensure procurement group exists and is linked
-                if not order.procurement_group_id:
-                    group_vals = order._prepare_procurement_group()
-                    order.procurement_group_id = self.env['procurement.group'].create(group_vals)
+                # Odoo 19: procurement.group -> stock.reference (vínculo con la venta)
+                if not order.stock_reference_ids:
+                    self.env['stock.reference'].create(line._prepare_reference_vals())
+                stock_references = order.stock_reference_ids
                 
                 picking_vals = {
                     'picking_type_id': picking_type.id,
@@ -621,7 +621,6 @@ class FlexibleBomWizard(models.TransientModel):
                     'location_dest_id': order.partner_shipping_id.property_stock_customer.id,
                     'company_id': order.company_id.id,
                     'state': 'draft',
-                    'group_id': order.procurement_group_id.id,
                 }
                 
                 # Try to add sale_id if the field exists
@@ -639,7 +638,7 @@ class FlexibleBomWizard(models.TransientModel):
                     component_qty = bom_line.product_qty * line.product_uom_qty
                     
                     move_vals = {
-                        'name': f"{line.name} - {bom_line.product_id.name}",
+                        'description_picking': f"{line.name} - {bom_line.product_id.name}",
                         'product_id': bom_line.product_id.id,
                         'product_uom_qty': component_qty,
                         'product_uom': bom_line.product_uom_id.id,
@@ -650,7 +649,7 @@ class FlexibleBomWizard(models.TransientModel):
                         'company_id': order.company_id.id,
                         'state': 'draft',
                         'procure_method': 'make_to_stock',
-                        'group_id': order.procurement_group_id.id,
+                        'reference_ids': [(6, 0, stock_references.ids)],
                         'origin': order.name,
                     }
                     
@@ -738,10 +737,10 @@ class FlexibleBomWizard(models.TransientModel):
             # Step 2: Force new delivery creation using multiple methods
             _logger.info("=== RECREATING DELIVERIES ===")
             
-            # Ensure procurement group exists
-            if not order.procurement_group_id:
-                group_vals = order._prepare_procurement_group()
-                order.procurement_group_id = self.env['procurement.group'].create(group_vals)
+            # Odoo 19: procurement.group -> stock.reference (vínculo con la venta)
+            if not order.stock_reference_ids:
+                self.env['stock.reference'].create(order.order_line[:1]._prepare_reference_vals())
+            stock_references = order.stock_reference_ids
             
             # Get the sale order line
             line = self.sale_order_line_id
@@ -824,7 +823,7 @@ class FlexibleBomWizard(models.TransientModel):
                         component_qty = bom_line.product_qty * line.product_uom_qty
                         
                         move_vals = {
-                            'name': f"{line.name} - {bom_line.product_id.name}",
+                            'description_picking': f"{line.name} - {bom_line.product_id.name}",
                             'product_id': bom_line.product_id.id,
                             'product_uom_qty': component_qty,
                             'product_uom': bom_line.product_uom_id.id,
@@ -835,6 +834,7 @@ class FlexibleBomWizard(models.TransientModel):
                             'company_id': order.company_id.id,
                             'state': 'draft',
                             'procure_method': 'make_to_stock',
+                            'reference_ids': [(6, 0, stock_references.ids)],
                         }
                         
                         move = self.env['stock.move'].create(move_vals)

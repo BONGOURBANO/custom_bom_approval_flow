@@ -209,7 +209,7 @@ class SaleOrderLine(models.Model):
             qty = component_data['qty']
             
             move_vals = {
-                'name': f"{self.order_id.name} - {product.display_name}",
+                'description_picking': f"{self.order_id.name} - {product.display_name}",
                 'product_id': product.id,
                 'product_uom_qty': qty,
                 'product_uom': product.uom_id.id,
