@@ -1,6 +1,6 @@
 {
     'name': 'Flexible BOM - Custom Manufacturing & Kits',
-    'version': '19.0.1.2.4',
+    'version': '19.0.1.2.5',
     'summary': '🔧 Create custom BOMs from sales orders | Manufacturing & Kit BOMs | Interactive wizard configuration',
     'description': """
 Flexible BOM - Custom Manufacturing & Kit Configuration
@@ -70,6 +70,7 @@ Transform your business today with Flexible BOM!
         'mrp',
         'product',
         'stock',
+        'sale_mrp',  # el cálculo de entregado de kits corre después del de sale_stock/sale_mrp
         'sale_order_approval',
     ],
     'data': [
